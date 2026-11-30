@@ -27,9 +27,13 @@
 
     <script>
         window.goatcounter = {
+            no_onload: true,
             path: function(p) { return window.location.hostname + p; }
         };
     </script>
-    <script data-goatcounter="https://jamiespages.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <script data-goatcounter="https://jamiespages.goatcounter.com/count"
+            async
+            src="//gc.zgo.at/count.js"
+            onload="if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count(); }"></script>
 
 </footer>
