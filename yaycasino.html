@@ -24,13 +24,6 @@
     <div id="sidebar" style="background:#111;border-right:2px solid #222;min-height:100vh;padding:10px;overflow-y:auto;"></div>
 </div>
 
-<script>
-fetch('https://free-casino-chips.com/sidebar.html')
-    .then(r => r.text())
-    .then(html => { document.getElementById('sidebar').innerHTML = html; })
-    .catch(() => { document.getElementById('sidebar').innerHTML = "<p style='color:#888;'>Sidebar unavailable</p>"; });
-</script>
-
 <!-- MAIN CONTENT -->
 <div style="flex:1;padding:0 25px;max-width:900px;">
 
@@ -185,12 +178,7 @@ fetch('https://free-casino-chips.com/sidebar.html')
 
 <!-- UNIVERSAL FOOTER -->
 <div id="footer"></div>
-<script>
-fetch('https://free-casino-chips.com/footer.html')
-    .then(r => r.text())
-    .then(html => { document.getElementById('footer').innerHTML = html; })
-    .catch(() => { document.getElementById('footer').innerHTML = "<p style='color:#888;text-align:center;'>Footer unavailable</p>"; });
-</script>
+<script src="https://free-casino-chips.com/loader.js"></script>
 
 </div> <!-- END MAIN CONTENT -->
 
