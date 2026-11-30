@@ -21,4 +21,22 @@
 
     loadPart('sidebar', 'https://free-casino-chips.com/sidebar.html', "<p style='color:#888;'>Sidebar unavailable</p>");
     loadPart('footer', 'https://free-casino-chips.com/footer.html', "<p style='color:#888;text-align:center;'>Footer unavailable</p>");
+
+    if (!window.__jpGoatLoaded) {
+        window.__jpGoatLoaded = true;
+        window.goatcounter = {
+            no_onload: true,
+            path: function (p) { return window.location.hostname + p; }
+        };
+        const gcScript = document.createElement('script');
+        gcScript.setAttribute('data-goatcounter', 'https://jamiespages.goatcounter.com/count');
+        gcScript.async = true;
+        gcScript.src = '//gc.zgo.at/count.js';
+        gcScript.onload = function () {
+            if (window.goatcounter && window.goatcounter.count) {
+                window.goatcounter.count();
+            }
+        };
+        document.body.appendChild(gcScript);
+    }
 })();
