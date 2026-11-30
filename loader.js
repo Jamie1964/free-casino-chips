@@ -1,4 +1,4 @@
-// free-casino-chips.com/loader.js
+// https://free-casino-chips.com/loader.js
 (function () {
     function loadPart(id, url, fallbackHtml) {
         const container = document.getElementById(id);
