@@ -39,4 +39,47 @@
         };
         document.body.appendChild(gcScript);
     }
+
+    if (!window.__fccSeoEnhanced) {
+        window.__fccSeoEnhanced = true;
+        const url = document.querySelector('link[rel="canonical"]')?.href || window.location.href;
+        const title = document.title.trim();
+        const desc = document.querySelector('meta[name="description"]')?.content?.trim() || "";
+
+        if (!document.querySelector('script[data-fcc-schema="base"]')) {
+            const pathParts = new URL(url).pathname.split("/").filter(Boolean);
+            const crumbs = [
+                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://free-casino-chips.com/" }
+            ];
+            if (pathParts.length > 0) {
+                const pageLabel = pathParts[pathParts.length - 1]
+                    .replace(/\.html$/i, "")
+                    .replace(/[-_]+/g, " ")
+                    .replace(/\b\w/g, c => c.toUpperCase());
+                crumbs.push({ "@type": "ListItem", "position": 2, "name": pageLabel, "item": url });
+            }
+
+            const baseScript = document.createElement("script");
+            baseScript.type = "application/ld+json";
+            baseScript.setAttribute("data-fcc-schema", "base");
+            baseScript.textContent = JSON.stringify({
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "WebPage",
+                        "@id": url + "#webpage",
+                        "url": url,
+                        "name": title,
+                        "description": desc,
+                        "isPartOf": { "@id": "https://free-casino-chips.com/#website" }
+                    },
+                    {
+                        "@type": "BreadcrumbList",
+                        "itemListElement": crumbs
+                    }
+                ]
+            });
+            document.body.appendChild(baseScript);
+        }
+    }
 })();
