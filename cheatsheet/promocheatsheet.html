@@ -72,13 +72,18 @@
             <!-- ⭐ CONTROL BUTTONS (NO CLEAR SAVED) -->
             <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:25px;width:260px;">
                 <button onclick="markAll()" 
-                        style="padding:10px 16px;background:#333;color:#fff;border-radius:6px;border:none;text-align:left;">
+                        style="padding:10px 16px;background:#333;color:#fff;border-radius:6px;border:none;text-align:left;cursor:pointer;font-weight:bold;">
                     Mark All
                 </button>
 
                 <button onclick="uncheckAll()" 
-                        style="padding:10px 16px;background:#333;color:#fff;border-radius:6px;border:none;text-align:left;">
+                        style="padding:10px 16px;background:#333;color:#fff;border-radius:6px;border:none;text-align:left;cursor:pointer;font-weight:bold;">
                     Uncheck All
+                </button>
+
+                <button onclick="openAllPromo()" 
+                        style="padding:10px 16px;background:#66ccff;color:#000;border-radius:6px;border:none;text-align:left;cursor:pointer;font-weight:900;box-shadow:0 0 8px #66ccff;">
+                    Open All
                 </button>
             </div>
 
@@ -115,7 +120,7 @@
             <!-- LAST UPDATED -->
             <div id="updatedDate"
                  style="text-align:center;color:#66ccff;font-size:14px;margin-bottom:40px;">
-                Last Updated: November 30, 2026 at 3:10 PM MST
+                Last Updated: November 30, 2026 at 3:12 PM MST
             </div>
 
             <!-- FOOTER -->
@@ -191,6 +196,16 @@ function renderPage() {
         btn.appendChild(label);
         grid.appendChild(btn);
     });
+}
+
+// OPEN ALL PROMO PAGES
+function openAllPromo() {
+    Object.keys(promoLinks).forEach(site => {
+        const id = "promo_" + site.replace(/\s+/g, '');
+        localStorage.setItem(id, "1");
+        window.open(promoLinks[site], "_blank", "noopener,noreferrer");
+    });
+    renderPage();
 }
 
 // MARK ALL
