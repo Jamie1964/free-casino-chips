@@ -1,3 +1,4 @@
+<!-- https://free-casino-chips.com/cheatsheet/promocheatsheet.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,12 +28,6 @@
                         padding:10px;overflow-y:auto;">
             </div>
         </div>
-
-        <script>
-        fetch('/sidebar.html')
-            .then(r => r.text())
-            .then(html => { document.getElementById('sidebar').innerHTML = html; });
-        </script>
 
         <!-- MAIN CONTENT -->
         <div style="flex:1;padding:0 25px;">
@@ -117,26 +112,19 @@
                  style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:30px;">
             </div>
 
-            <!-- PAGE VIEW COUNTER -->
-            <div id="viewCounter"
-                 style="text-align:center;color:#aaa;font-size:14px;margin-bottom:10px;">
-            </div>
-
             <!-- LAST UPDATED -->
             <div id="updatedDate"
                  style="text-align:center;color:#66ccff;font-size:14px;margin-bottom:40px;">
+                Last Updated: November 30, 2026 at 3:10 PM MST
             </div>
 
             <!-- FOOTER -->
             <footer id="footer"></footer>
-            <script>
-            fetch('/footer.html')
-              .then(r => r.text())
-              .then(h => footer.innerHTML = h);
-            </script>
 
         </div>
     </div>
+
+    <script src="https://free-casino-chips.com/loader.js"></script>
 
 <script>
 // OFFICIAL PROMO URLS
@@ -224,21 +212,6 @@ function uncheckAll() {
         localStorage.setItem(id, "0");
     });
 }
-
-// PAGE VIEW COUNTER
-let views = parseInt(localStorage.getItem("promoPageViews") || "0");
-views++;
-localStorage.setItem("promoPageViews", views);
-document.getElementById('viewCounter').textContent = "Page Views: " + views;
-
-// LAST UPDATED
-const today = new Date();
-document.getElementById("updatedDate").textContent =
-    "Last Updated: " + today.toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "long",
-        day: "numeric"
-    });
 
 // INITIAL RENDER
 renderPage();
