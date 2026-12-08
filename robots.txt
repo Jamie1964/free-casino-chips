@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.free-casino-chips.com/sitemap.xml
-
+Sitemap: https://free-casino-chips.com/sitemap.xml
