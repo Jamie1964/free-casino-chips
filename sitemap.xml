@@ -22,12 +22,6 @@
     </url>
 
     <url>
-        <loc>https://free-casino-chips.com/scoop.html</loc>
-        <priority>0.8</priority>
-        <changefreq>weekly</changefreq>
-    </url>
-
-    <url>
         <loc>https://free-casino-chips.com/cheatsheet/index.html</loc>
         <priority>0.8</priority>
         <changefreq>daily</changefreq>
@@ -225,7 +219,6 @@
     <url><loc>https://free-casino-chips.com/spinquest.html</loc></url>
     <url><loc>https://free-casino-chips.com/sportzino.html</loc></url>
     <url><loc>https://free-casino-chips.com/spree.html</loc></url>
-    <url><loc>https://free-casino-chips.com/stakeus.html</loc></url>
     <url><loc>https://free-casino-chips.com/stormrush.html</loc></url>
     <url><loc>https://free-casino-chips.com/sweepico.html</loc></url>
     <url><loc>https://free-casino-chips.com/sweepsblast.html</loc></url>
