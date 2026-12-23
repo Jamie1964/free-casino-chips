@@ -2,3 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://free-casino-chips.com/sitemap.xml
+Sitemap: https://free-casino-chips.com/sitemap-core.xml
+Sitemap: https://free-casino-chips.com/sitemap-keywords.xml
+Sitemap: https://free-casino-chips.com/keywords/sitemap.xml
